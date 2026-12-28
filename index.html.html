@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>Vazifalar</title>
+    <style>
+      :root {
+        --primary: #6657d9;
+        --primary-soft: #ece9ff;
+        --text: #20212a;
+        --muted: #8b8e9c;
+        --surface: #ffffff;
+        --background: #f6f7fb;
+        --line: #ececf2;
+        --shadow: 0 14px 35px rgba(61, 54, 103, 0.10);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, "Segoe UI", sans-serif;
+        color: var(--text);
+        background: var(--background);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button, input, select, textarea { font: inherit; }
+      button { cursor: pointer; }
+
+      .app {
+        width: min(100%, 480px);
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: max(24px, env(safe-area-inset-top)) 20px 110px;
+        background: linear-gradient(180deg, #fafaff 0, var(--background) 270px);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 22px;
+      }
+
+      .eyebrow { margin: 0 0 4px; color: var(--muted); font-size: 14px; }
+      h1 { margin: 0; font-size: 24px; letter-spacing: -0.5px; }
+      h2 { margin: 0; font-size: 17px; }
+
+      .avatar {
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        color: #fff;
+        background: linear-gradient(145deg, #7d70df, #5142ba);
+        font-weight: 800;
+        box-shadow: 0 8px 20px rgba(102, 87, 217, 0.24);
+      }
+
+      .summary {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        min-height: 148px;
+        padding: 18px 24px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 24px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .progress-ring {
+        --progress: 0deg;
+        position: relative;
+        display: grid;
+        width: 108px;
+        height: 108px;
+        flex: 0 0 108px;
+        place-items: center;
+        border-radius: 50%;
+        background: conic-gradient(var(--primary) var(--progress), #ebeaf3 0);
+      }
+
+      .progress-ring::after {
+        content: "";
+        position: absolute;
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: var(--surface);
+      }
+
+      .progress-copy {
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .progress-copy strong { font-size: 24px; }
+      .progress-copy span { margin-top: 2px; color: var(--muted); font-size: 11px; }
+      .summary-copy { display: flex; flex-direction: column; gap: 7px; }
+      .summary-copy span { color: var(--muted); font-size: 14px; }
+      .summary-copy strong { font-size: 18px; }
+
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        margin: 24px 0 18px;
+        padding: 5px;
+        border-radius: 15px;
+        background: #efeff5;
+      }
+
+      .tab {
+        border: 0;
+        border-radius: 11px;
+        padding: 10px 4px;
+        color: var(--muted);
+        background: transparent;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .tab.active {
+        color: var(--primary);
+        background: var(--surface);
+        box-shadow: 0 4px 12px rgba(52, 49, 82, 0.08);
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .section-heading span { color: var(--muted); font-size: 12px; }
+      .task-list { display: flex; flex-direction: column; gap: 10px; }
+
+      .task {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) 34px;
+        align-items: center;
+        gap: 11px;
+        min-height: 76px;
+        padding: 12px 10px 12px 12px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+        box-shadow: 0 5px 16px rgba(52, 49, 82, 0.04);
+      }
+
+      .task.done { opacity: 0.58; }
+      .task.done .task-title { text-decoration: line-through; }
+
+      .category-icon {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--primary-soft);
+        font-size: 19px;
+      }
+
+      .task-copy { min-width: 0; }
+      .task-title {
+        display: block;
+        overflow: hidden;
+        margin-bottom: 5px;
+        font-size: 15px;
+        font-weight: 800;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .task-meta { color: var(--muted); font-size: 12px; }
+
+      .check {
+        width: 26px;
+        height: 26px;
+        border: 2px solid #d7d8e2;
+        border-radius: 50%;
+        background: transparent;
+        color: transparent;
+        font-size: 13px;
+        line-height: 20px;
+        padding: 0;
+      }
+
+      .task.done .check {
+        border-color: var(--primary);
+        color: #fff;
+        background: var(--primary);
+      }
+
+      .empty {
+        padding: 34px 20px;
+        border: 1px dashed #ddddeb;
+        border-radius: 18px;
+        color: var(--muted);
+        text-align: center;
+        background: rgba(255, 255, 255, 0.5);
+      }
+
+      .fab {
+        position: fixed;
+        z-index: 20;
+        right: max(24px, calc((100vw - 480px) / 2 + 24px));
+        bottom: max(24px, env(safe-area-inset-bottom));
+        width: 58px;
+        height: 58px;
+        border: 0;
+        border-radius: 18px;
+        color: #fff;
+        background: var(--primary);
+        box-shadow: 0 12px 28px rgba(102, 87, 217, 0.36);
+        font-size: 32px;
+        font-weight: 300;
+        line-height: 54px;
+      }
+
+      .sheet-backdrop {
+        position: fixed;
+        z-index: 30;
+        inset: 0;
+        background: rgba(28, 27, 40, 0.36);
+        backdrop-filter: blur(3px);
+      }
+
+      .sheet {
+        position: fixed;
+        z-index: 31;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: min(100%, 480px);
+        max-height: 88vh;
+        margin: auto;
+        overflow-y: auto;
+        padding: 10px 20px max(24px, env(safe-area-inset-bottom));
+        border-radius: 26px 26px 0 0;
+        background: var(--surface);
+        box-shadow: 0 -12px 40px rgba(30, 29, 43, 0.16);
+      }
+
+      .sheet-handle {
+        width: 44px;
+        height: 5px;
+        margin: 0 auto 15px;
+        border-radius: 999px;
+        background: #dddde6;
+      }
+
+      .sheet h2 { margin-bottom: 16px; }
+      .sheet form { display: flex; flex-direction: column; gap: 13px; }
+      .sheet label { display: flex; flex-direction: column; gap: 7px; font-size: 13px; font-weight: 800; }
+
+      .sheet input, .sheet select, .sheet textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        outline: none;
+        padding: 12px 13px;
+        color: var(--text);
+        background: #fafafd;
+        font-weight: 500;
+      }
+
+      .sheet input:focus, .sheet select:focus, .sheet textarea:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px var(--primary-soft);
+      }
+
+      .sheet textarea { min-height: 76px; resize: vertical; }
+
+      .save-button {
+        margin-top: 4px;
+        border: 0;
+        border-radius: 14px;
+        padding: 14px;
+        color: #fff;
+        background: var(--primary);
+        font-weight: 800;
+      }
+
+      @media (min-width: 481px) {
+        body { background: #e8e9ef; }
+        .app { min-height: calc(100vh - 24px); margin: 12px auto; border-radius: 28px; box-shadow: 0 20px 60px rgba(49, 47, 72, 0.12); }
+        .sheet { bottom: 12px; border-radius: 26px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Xush kelibsiz!</p>
+          <h1>Mening vazifalarim</h1>
+        </div>
+        <button class="avatar" type="button" aria-label="Profil">A</button>
+      </header>
+
+      <section class="summary" aria-label="Kunlik progress">
+        <div class="progress-ring" id="progress-ring">
+          <div class="progress-copy">
+            <strong id="progress-percent">0%</strong>
+            <span>Bajarildi</span>
+          </div>
+        </div>
+        <div class="summary-copy">
+          <span>Bugungi reja</span>
+          <strong id="progress-text">0 / 0 vazifa</strong>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Vazifa bo'limlari">
+        <button class="tab active" type="button" data-filter="today">Bugun</button>
+        <button class="tab" type="button" data-filter="upcoming">Kelgusi</button>
+        <button class="tab" type="button" data-filter="completed">Bajarilgan</button>
+      </nav>
+
+      <section class="task-section">
+        <div class="section-heading">
+          <h2 id="section-title">Bugungi vazifalar</h2>
+          <span id="task-count">0 vazifa</span>
+        </div>
+        <div class="task-list" id="task-list"></div>
+      </section>
+    </main>
+
+    <button class="fab" id="add-task" type="button" aria-label="Yangi vazifa">
+      <span aria-hidden="true">+</span>
+    </button>
+
+    <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+    <section class="sheet" id="task-sheet" aria-modal="true" role="dialog" aria-labelledby="sheet-title" hidden>
+      <div class="sheet-handle"></div>
+      <h2 id="sheet-title">Yangi vazifa</h2>
+      <form id="task-form">
+        <label>
+          Vazifa nomi
+          <input id="task-name" name="name" type="text" maxlength="80" placeholder="Masalan: Ingliz tili mashqi" required />
+        </label>
+        <label>
+          Sana
+          <input id="task-date" name="date" type="date" required />
+        </label>
+        <label>
+          Toifa
+          <select id="task-category" name="category">
+            <option value="Shaxsiy">Shaxsiy</option>
+            <option value="Ish">Ish</option>
+            <option value="O'qish">O'qish</option>
+            <option value="Sog'lomlik">Sog'lomlik</option>
+          </select>
+        </label>
+        <label>
+          Eslatma (ixtiyoriy)
+          <textarea id="task-note" name="note" maxlength="160" placeholder="Qo'shimcha ma'lumot"></textarea>
+        </label>
+        <button class="save-button" type="submit">Saqlash</button>
+      </form>
+    </section>
+
+    <script>
+      const STORAGE_KEY = "kundalik-vazifalar";
+
+      const icons = {
+        "Shaxsiy": "★",
+        "Ish": "▦",
+        "O'qish": "A",
+        "Sog'lomlik": "♥"
+      };
+
+      const today = new Date();
+      const todayIso = formatIso(today);
+
+      let tasks = loadTasks();
+      let activeFilter = "today";
+
+      const taskList = document.querySelector("#task-list");
+      const taskCount = document.querySelector("#task-count");
+      const sectionTitle = document.querySelector("#section-title");
+      const sheet = document.querySelector("#task-sheet");
+      const backdrop = document.querySelector("#sheet-backdrop");
+      const form = document.querySelector("#task-form");
+      const dateInput = document.querySelector("#task-date");
+
+      dateInput.value = todayIso;
+
+      function formatIso(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function createId() {
+        return globalThis.crypto?.randomUUID
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+      }
+
+      function loadTasks() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (Array.isArray(saved)) return saved;
+        } catch (_) {}
+
+        const demo = [
+          { id: createId(), name: "Ingliz tili mashqi", date: todayIso, category: "O'qish", note: "15 daqiqa gapirish amaliyoti", done: false },
+          { id: createId(), name: "Ertalabki yugurish", date: todayIso, category: "Sog'lomlik", note: "", done: true },
+          { id: createId(), name: "Kunlik rejani ko'rib chiqish", date: todayIso, category: "Shaxsiy", note: "", done: false }
+        ];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(demo));
+        return demo;
+      }
+
+      function saveTasks() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      }
+
+      function filteredTasks() {
+        if (activeFilter === "completed") return tasks.filter(task => task.done);
+        if (activeFilter === "upcoming") return tasks.filter(task => task.date > todayIso && !task.done);
+        return tasks.filter(task => task.date === todayIso);
+      }
+
+      function formatDate(iso) {
+        if (iso === todayIso) return "Bugun";
+        const date = new Date(`${iso}T12:00:00`);
+        return new Intl.DateTimeFormat("uz-UZ", { day: "numeric", month: "short" }).format(date);
+      }
+
+      function escapeHtml(value) {
+        const element = document.createElement("div");
+        element.textContent = value;
+        return element.innerHTML;
+      }
+
+      function render() {
+        const visible = filteredTasks();
+        taskCount.textContent = `${visible.length} vazifa`;
+
+        const titles = {
+          today: "Bugungi vazifalar",
+          upcoming: "Kelgusi vazifalar",
+          completed: "Bajarilgan vazifalar"
+        };
+        sectionTitle.textContent = titles[activeFilter];
+
+        if (!visible.length) {
+          taskList.innerHTML = `<div class="empty">Bu bo'limda vazifa yo'q</div>`;
+        } else {
+          taskList.innerHTML = visible.map(task => `
+            <article class="task ${task.done ? "done" : ""}" data-id="${task.id}">
+              <div class="category-icon" aria-hidden="true">${icons[task.category] || "•"}</div>
+              <div class="task-copy">
+                <span class="task-title">${escapeHtml(task.name)}</span>
+                <span class="task-meta">${escapeHtml(task.category)} · ${formatDate(task.date)}</span>
+              </div>
+              <button class="check" type="button" aria-label="${task.done ? "Vazifani qaytarish" : "Vazifani bajarildi deb belgilash"}">✓</button>
+            </article>
+          `).join("");
+        }
+
+        const todayTasks = tasks.filter(task => task.date === todayIso);
+        const completedToday = todayTasks.filter(task => task.done).length;
+        const percent = todayTasks.length ? Math.round(completedToday / todayTasks.length * 100) : 0;
+        document.querySelector("#progress-percent").textContent = `${percent}%`;
+        document.querySelector("#progress-text").textContent = `${completedToday} / ${todayTasks.length} vazifa`;
+        document.querySelector("#progress-ring").style.setProperty("--progress", `${percent * 3.6}deg`);
+      }
+
+      function openSheet() {
+        sheet.hidden = false;
+        backdrop.hidden = false;
+        requestAnimationFrame(() => document.querySelector("#task-name").focus());
+      }
+
+      function closeSheet() {
+        sheet.hidden = true;
+        backdrop.hidden = true;
+        form.reset();
+        dateInput.value = todayIso;
+      }
+
+      document.querySelector("#add-task").addEventListener("click", openSheet);
+      backdrop.addEventListener("click", closeSheet);
+
+      document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelector(".tab.active").classList.remove("active");
+          tab.classList.add("active");
+          activeFilter = tab.dataset.filter;
+          render();
+        });
+      });
+
+      taskList.addEventListener("click", event => {
+        const check = event.target.closest(".check");
+        if (!check) return;
+        const card = check.closest(".task");
+        const task = tasks.find(item => item.id === card.dataset.id);
+        if (!task) return;
+        task.done = !task.done;
+        saveTasks();
+        render();
+      });
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const name = formData.get("name").trim();
+        if (!name) return;
+
+        tasks.unshift({
+          id: createId(),
+          name,
+          date: formData.get("date"),
+          category: formData.get("category"),
+          note: formData.get("note").trim(),
+          done: false
+        });
+        saveTasks();
+        closeSheet();
+        activeFilter = "today";
+        document.querySelector(".tab.active").classList.remove("active");
+        document.querySelector('[data-filter="today"]').classList.add("active");
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
